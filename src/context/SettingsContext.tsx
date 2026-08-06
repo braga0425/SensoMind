@@ -18,8 +18,8 @@ interface SettingsContextValue {
 
 const SettingsContext = createContext<SettingsContextValue | null>(null);
 
-const THEME_KEY = 'ferfood-theme';
-const OVERLAY_KEY = 'ferfood-overlay';
+const THEME_KEY = 'sensomind-theme';
+const OVERLAY_KEY = 'sensomind-overlay';
 
 function loadOverlay(): OverlaySettings {
   try {

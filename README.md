@@ -1,4 +1,4 @@
-# FERFood - Facial Emotion Recognition for Food
+# SensoMind - Facial Emotion Recognition for Food
 
 Web application that uses **Artificial Intelligence and Computer Vision** to analyze, in
 real time, the image from the user's webcam, identifying facial expressions (happy,
@@ -86,8 +86,8 @@ someone else can run without installing anything:
 npm run package:win
 ```
 
-The result is placed in `release/FERFood-win/`, zip that folder to send it. The recipient only
-needs to extract it and double-click `Iniciar FERFood.bat`: the local server starts up
+The result is placed in `release/SensoMind-win/`, zip that folder to send it. The recipient only
+needs to extract it and double-click `Iniciar SensoMind.bat`: the local server starts up
 (port 4173, accessible only from `127.0.0.1`) and the default browser opens automatically. Details in
 [scripts/package-windows.mjs](scripts/package-windows.mjs) and
 [scripts/desktop-server.mjs](scripts/desktop-server.mjs).
@@ -137,7 +137,7 @@ the architecture.
 Academic Research Project ([FAPERGS](https://fapergs.rs.gov.br/inicial)). Models: [MediaPipe](https://developers.google.com/mediapipe)
 (Apache 2.0), object classes from the [COCO](https://cocodataset.org/) dataset.
 
-# [PT-BR] FERFood - Facial Emotion Recognition for Food
+# [PT-BR] SensoMind - Facial Emotion Recognition for Food
 
 Aplicação web que utiliza **Inteligência Artificial e Visão Computacional** para analisar, em
 tempo real, a imagem da webcam do usuário, identificando expressões faciais (feliz,
@@ -225,8 +225,8 @@ outra pessoa pode rodar sem instalar nada:
 npm run package:win
 ```
 
-O resultado fica em `release/FERFood-win/`, compacte essa pasta em `.zip` para enviar. Quem
-recebe só precisa extrair e dar duplo clique em `Iniciar FERFood.bat`: o servidor local sobe
+O resultado fica em `release/SensoMind-win/`, compacte essa pasta em `.zip` para enviar. Quem
+recebe só precisa extrair e dar duplo clique em `Iniciar SensoMind.bat`: o servidor local sobe
 (porta 4173, acessível apenas de `127.0.0.1`) e o navegador padrão abre sozinho. Detalhes em
 [scripts/package-windows.mjs](scripts/package-windows.mjs) e
 [scripts/desktop-server.mjs](scripts/desktop-server.mjs).

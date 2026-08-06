@@ -11,7 +11,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 
-const ACK_KEY = 'ferfood-privacy-ack';
+const ACK_KEY = 'sensomind-privacy-ack';
 
 // aviso de privacidade, abre automaticamente no primeiro acesso
 export function PrivacyDialog() {

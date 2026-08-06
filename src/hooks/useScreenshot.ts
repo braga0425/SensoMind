@@ -1,8 +1,8 @@
 import { useCallback } from 'react';
 import { downloadBlob, timestampSlug } from '@/utils/download';
 
-export const VIDEO_ELEMENT_ID = 'ferfood-video';
-export const OVERLAY_ELEMENT_ID = 'ferfood-overlay';
+export const VIDEO_ELEMENT_ID = 'sensomind-video';
+export const OVERLAY_ELEMENT_ID = 'sensomind-overlay';
 
 // captura o frame atual do vídeo (espelhado, como exibido) com o
 // overlay de detecções por cima e baixa como PNG
@@ -25,7 +25,7 @@ export function useScreenshot() {
     if (overlay) ctx.drawImage(overlay, 0, 0, canvas.width, canvas.height);
 
     canvas.toBlob((blob) => {
-      if (blob) downloadBlob(blob, `ferfood_captura_${timestampSlug()}.png`, 'image/png');
+      if (blob) downloadBlob(blob, `sensomind_captura_${timestampSlug()}.png`, 'image/png');
     }, 'image/png');
   }, []);
 }

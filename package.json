@@ -1,5 +1,5 @@
 {
-  "name": "ferfood",
+  "name": "sensomind",
   "description": "Sistema web de detecção de emoções e comportamento alimentar por webcam — 100% local, sem envio de imagens.",
   "private": true,
   "version": "0.1.0",

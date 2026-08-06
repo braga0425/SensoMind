@@ -69,7 +69,7 @@ export function exportCsv(samples: StoredSample[], events: StoredEvent[]): void 
 
   downloadBlob(
     '﻿' + toCsv(rows),
-    `ferfood_relatorio_${timestampSlug()}.csv`,
+    `sensomind_relatorio_${timestampSlug()}.csv`,
     'text/csv;charset=utf-8',
   );
 }
@@ -80,7 +80,7 @@ export function exportJson(
   stats: SessionStats,
 ): void {
   const report = {
-    aplicacao: 'FERFood — Análise de Expressões e Comportamento Alimentar',
+    aplicacao: 'SensoMind — Análise de Expressões e Comportamento Alimentar',
     geradoEm: new Date().toISOString(),
     privacidade:
       'Todos os dados foram processados localmente no navegador. O vídeo gravado durante a sessão nunca é enviado a servidores — só sai do navegador se você exportá-lo. As emoções são estimativas de expressão facial, não estados emocionais reais.',
@@ -108,7 +108,7 @@ export function exportJson(
 
   downloadBlob(
     JSON.stringify(report, null, 2),
-    `ferfood_relatorio_${timestampSlug()}.json`,
+    `sensomind_relatorio_${timestampSlug()}.json`,
     'application/json',
   );
 }
@@ -126,7 +126,7 @@ export async function exportVideo(segments: VideoSegment[]): Promise<void> {
 
   if (nonEmpty.length === 1) {
     const video = new Blob(nonEmpty[0].chunks, { type: 'video/webm' });
-    downloadBlob(video, `ferfood_video_${timestampSlug()}.webm`, 'video/webm');
+    downloadBlob(video, `sensomind_video_${timestampSlug()}.webm`, 'video/webm');
     return;
   }
 
@@ -140,5 +140,5 @@ export async function exportVideo(segments: VideoSegment[]): Promise<void> {
       };
     }),
   );
-  downloadBlob(createZip(entries), `ferfood_videos_${timestampSlug()}.zip`, 'application/zip');
+  downloadBlob(createZip(entries), `sensomind_videos_${timestampSlug()}.zip`, 'application/zip');
 }

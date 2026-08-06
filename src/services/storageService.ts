@@ -32,7 +32,7 @@ export interface VideoSegment {
   chunks: Blob[];
 }
 
-interface FerFoodDB extends DBSchema {
+interface SensoMindDB extends DBSchema {
   sessions: {
     key: string;
     value: { id: string; startedAt: number };
@@ -59,11 +59,11 @@ interface FerFoodDB extends DBSchema {
  * tudo fica no navegador do usuário — nada é enviado a servidores
  */
 export class StorageService {
-  private db: IDBPDatabase<FerFoodDB> | null = null;
+  private db: IDBPDatabase<SensoMindDB> | null = null;
   sessionId = '';
 
   async init(): Promise<void> {
-    this.db = await openDB<FerFoodDB>('ferfood', 2, {
+    this.db = await openDB<SensoMindDB>('sensomind', 2, {
       upgrade(db, oldVersion) {
         if (oldVersion < 1) {
           db.createObjectStore('sessions', { keyPath: 'id' });

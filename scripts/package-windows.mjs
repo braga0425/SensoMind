@@ -1,4 +1,4 @@
-// monta um pacote portátil do FERFood para Windows: build de produção + runtime
+// monta um pacote portátil do SensoMind para Windows: build de produção + runtime
 // node.js empacotado (não exige nada pré-instalado na máquina de destino) +
 // atalho .bat que sobe o servidor local e abre o navegador padrão
 import { execSync } from 'node:child_process';
@@ -12,7 +12,7 @@ const NODE_ZIP_NAME = `node-v${NODE_VERSION}-win-x64.zip`;
 const NODE_ZIP_URL = `https://nodejs.org/dist/v${NODE_VERSION}/${NODE_ZIP_NAME}`;
 const CACHE_DIR = join(ROOT, '.cache');
 const RELEASE_DIR = join(ROOT, 'release');
-const APP_NAME = 'FERFood-win';
+const APP_NAME = 'SensoMind-win';
 const OUT_DIR = join(RELEASE_DIR, APP_NAME);
 
 console.log('1/4 — build de produção (npm run build)...');
@@ -38,12 +38,12 @@ cpSync(join(extractDir, 'LICENSE'), join(OUT_DIR, 'node', 'LICENSE'));
 cpSync(join(ROOT, 'scripts', 'desktop-server.mjs'), join(OUT_DIR, 'server.mjs'));
 
 writeFileSync(
-  join(OUT_DIR, 'Iniciar FERFood.bat'),
+  join(OUT_DIR, 'Iniciar SensoMind.bat'),
   [
     '@echo off',
     'cd /d "%~dp0"',
-    'echo Iniciando FERFood...',
-    'start "FERFood - servidor local (feche esta janela para encerrar)" cmd /k ""%~dp0node\\node.exe" "%~dp0server.mjs""',
+    'echo Iniciando SensoMind...',
+    'start "SensoMind - servidor local (feche esta janela para encerrar)" cmd /k ""%~dp0node\\node.exe" "%~dp0server.mjs""',
     'timeout /t 2 /nobreak >nul',
     'start "" "http://localhost:4173"',
     '',
@@ -53,10 +53,10 @@ writeFileSync(
 writeFileSync(
   join(OUT_DIR, 'LEIA-ME.txt'),
   [
-    'FERFood — Facial Emotion Recognition for Food',
+    'SensoMind — Facial Emotion Recognition for Food',
     '',
     'Como usar:',
-    '1. Dê duplo clique em "Iniciar FERFood.bat".',
+    '1. Dê duplo clique em "Iniciar SensoMind.bat".',
     '2. Uma janela preta vai abrir (é o servidor local) e o navegador padrão',
     '   deve abrir sozinho em http://localhost:4173 — se não abrir, acesse esse',
     '   endereço manualmente no navegador.',

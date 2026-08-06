@@ -91,7 +91,7 @@ export function Header({
           <UtensilsCrossed className="size-5 text-primary" />
         </div>
         <div>
-          <h1 className="text-base font-semibold leading-tight">FERFood</h1>
+          <h1 className="text-base font-semibold leading-tight">SensoMind</h1>
           <p className="hidden text-xs text-muted-foreground md:block">
             Análise de expressões e comportamento alimentar.
           </p>

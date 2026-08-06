@@ -147,7 +147,7 @@ export default function Dashboard() {
       </main>
 
       <footer className="sr-only">
-        FERFood — toda a análise ocorre localmente no seu navegador. O vídeo da sessão é gravado
+        SensoMind — toda a análise ocorre localmente no seu navegador. O vídeo da sessão é gravado
         localmente durante a sessão, mas nunca é enviado a servidores. As emoções exibidas são
         estimativas de expressão facial.
       </footer>

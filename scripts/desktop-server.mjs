@@ -1,5 +1,5 @@
 // servidor estático mínimo (sem dependências) para rodar o build de produção do
-// FERFood como um "app desktop": serve a pasta app/ em http://localhost e é
+// SensoMind como um "app desktop": serve a pasta app/ em http://localhost e é
 // executado pelo runtime portátil do Node.js empacotado junto (ver package-windows.mjs)
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
@@ -59,6 +59,6 @@ const server = createServer(async (req, res) => {
 
 // 127.0.0.1 apenas, não fica acessível para outros computadores na rede
 server.listen(PORT, '127.0.0.1', () => {
-  console.log(`FERFood rodando em http://localhost:${PORT}`);
+  console.log(`SensoMind rodando em http://localhost:${PORT}`);
   console.log('Feche esta janela para encerrar o servidor.');
 });
