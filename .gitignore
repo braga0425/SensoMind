@@ -1,0 +1,31 @@
+# dependências
+node_modules/
+
+# build
+dist/
+dist-ssr/
+
+# pacote desktop Windows (gerado por scripts/package-windows.mjs)
+release/
+.cache/
+
+# modelos de IA (baixados no setup - ver README)
+public/models/*.task
+public/models/*.tflite
+
+# logs e temporários
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# variáveis de ambiente
+.env
+.env.local
+.env.*.local
+
+# editor
+.vscode/*
+!.vscode/extensions.json
+.idea/
