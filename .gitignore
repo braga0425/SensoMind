@@ -6,7 +6,9 @@ dist/
 dist-ssr/
 
 # pacote desktop Windows (gerado por scripts/package-windows.mjs)
-release/
+.build-electron/
+build/
+releases/
 .cache/
 
 # modelos de IA (baixados no setup - ver README)

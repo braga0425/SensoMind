@@ -30,8 +30,8 @@ neutral/sad), eating/drinking events and the correlation between emotion and eat
 - ▶️⏹️ **End/Start session**: ending releases the camera and pauses analysis; starting always
   begins from scratch (erases previous samples, events and video) and requests camera permission;
 - 🌗 **Options panel**: Light/dark theme, fullscreen, screenshot (video + detections);
-- 🖥️ **Optional Windows desktop package** (`npm run package:win`), a portable app that doesn't
-  require Node.js installed on the target machine.
+- 🖥️ **Optional Windows desktop package** (`npm run package:win`), a native desktop app
+  (Electron) packaged as a single portable `.exe`, own window and icon, nothing to install.
 
 ## Technologies
 
@@ -79,18 +79,25 @@ support, the system automatically falls back to CPU/WASM (performance may decrea
 
 ### Windows desktop package
 
-Generates a portable app (production build + static server + embedded Node.js runtime) that
-someone else can run without installing anything:
+Generates a single portable `.exe` — a real desktop app (Electron), with its own window, icon
+and startup splash screen, not a page opened in the installed browser. Nothing to install, the
+recipient just double-clicks it:
 
 ```bash
 npm run package:win
 ```
 
-The result is placed in `release/SensoMind-win/`, zip that folder to send it. The recipient only
-needs to extract it and double-click `Iniciar SensoMind.bat`: the local server starts up
-(port 4173, accessible only from `127.0.0.1`) and the default browser opens automatically. Details in
-[scripts/package-windows.mjs](scripts/package-windows.mjs) and
-[scripts/desktop-server.mjs](scripts/desktop-server.mjs).
+This builds the production bundle, generates the app icon from `public/favicon.svg`, and packages
+everything (including an embedded Chromium/Node.js runtime) into a single self-extracting `.exe`
+(via `electron-builder`, NSIS "portable" target — build tools are downloaded and cached
+automatically on first run). The result is written to `releases/`, without ever overwriting a
+previous file there. Details in
+[scripts/package-windows.mjs](scripts/package-windows.mjs),
+[scripts/build-icon.mjs](scripts/build-icon.mjs) and
+[electron/main.cjs](electron/main.cjs).
+
+For local testing without a full build, `npm run electron:start` launches the app straight from
+`dist/` in an Electron window.
 
 ## Architecture
 
@@ -169,8 +176,8 @@ neutro/triste), eventos de comer/beber e a correlação entre emoção e aliment
 - ▶️⏹️ **Encerrar/Iniciar sessão**: encerrar libera a câmera e pausa a análise; iniciar sempre
   começa do zero (apaga amostras, eventos e vídeo anteriores) e pede a permissão da câmera;
 - 🌗 **Painel de opções**: Tema claro/escuro, tela cheia, screenshot (vídeo + detecções);
-- 🖥️ **Pacote desktop Windows** opcional (`npm run package:win`), app portátil que não exige
-  Node.js instalado na máquina de destino.
+- 🖥️ **Pacote desktop Windows** opcional (`npm run package:win`), app de desktop nativo
+  (Electron) empacotado num único `.exe` portátil, com janela e ícone próprios, nada para instalar.
 
 ## Tecnologias
 
@@ -218,18 +225,25 @@ suporte, o sistema cai automaticamente para CPU/WASM (pode diminuir o desempenho
 
 ### Pacote desktop para Windows
 
-Gera um app portátil (build de produção + servidor estático + runtime Node.js embutido) que
-outra pessoa pode rodar sem instalar nada:
+Gera um único `.exe` portátil — um app de desktop de verdade (Electron), com janela, ícone e
+splash de abertura próprios, e não uma página aberta no navegador instalado. Nada para instalar,
+quem recebe só dá duplo clique:
 
 ```bash
 npm run package:win
 ```
 
-O resultado fica em `release/SensoMind-win/`, compacte essa pasta em `.zip` para enviar. Quem
-recebe só precisa extrair e dar duplo clique em `Iniciar SensoMind.bat`: o servidor local sobe
-(porta 4173, acessível apenas de `127.0.0.1`) e o navegador padrão abre sozinho. Detalhes em
-[scripts/package-windows.mjs](scripts/package-windows.mjs) e
-[scripts/desktop-server.mjs](scripts/desktop-server.mjs).
+Isso builda a versão de produção, gera o ícone do app a partir de `public/favicon.svg`, e
+empacota tudo (incluindo um runtime Chromium/Node.js embutido) num único `.exe` autoextraível
+(via `electron-builder`, alvo NSIS "portable" — as ferramentas de build são baixadas e cacheadas
+automaticamente na primeira execução). O resultado é gravado em `releases/`, sem nunca
+sobrescrever um arquivo já existente ali. Detalhes em
+[scripts/package-windows.mjs](scripts/package-windows.mjs),
+[scripts/build-icon.mjs](scripts/build-icon.mjs) e
+[electron/main.cjs](electron/main.cjs).
+
+Para testar localmente sem gerar o pacote completo, `npm run electron:start` abre o app direto a
+partir de `dist/` numa janela Electron.
 
 ## Arquitetura
 
