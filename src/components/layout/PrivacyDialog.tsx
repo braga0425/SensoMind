@@ -11,19 +11,12 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 
-const ACK_KEY = 'sensomind-privacy-ack';
-
-// aviso de privacidade, abre automaticamente no primeiro acesso
+// aviso de privacidade, abre automaticamente toda vez que o app é iniciado
 export function PrivacyDialog() {
-  const [open, setOpen] = useState(() => localStorage.getItem(ACK_KEY) !== '1');
-
-  const close = (value: boolean) => {
-    setOpen(value);
-    if (!value) localStorage.setItem(ACK_KEY, '1');
-  };
+  const [open, setOpen] = useState(true);
 
   return (
-    <Dialog open={open} onOpenChange={close}>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button variant="outline" size="sm" className="gap-1.5">
           <ShieldCheck className="size-4 text-emotion-happy" />
@@ -67,7 +60,7 @@ export function PrivacyDialog() {
           estado emocional real de uma pessoa.
         </p>
         <DialogFooter>
-          <Button onClick={() => close(false)}>Entendi</Button>
+          <Button onClick={() => setOpen(false)}>Entendi</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
