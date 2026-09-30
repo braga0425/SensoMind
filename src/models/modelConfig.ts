@@ -1,8 +1,7 @@
-/**
- * configuração central dos modelos de IA
- * trocar um modelo (ex.: outro detector de objetos) exige apenas
- * atualizar os caminhos/opções aqui e, se necessário, o adaptador no worker
- */
+// configuração central dos modelos de IA
+// trocar um modelo (ex.: outro detector de objetos) exige apenas
+// atualizar os caminhos/opções aqui e, se necessário, o adaptador no worker
+
 export const MODEL_CONFIG = {
   faceLandmarker: {
     modelPath: '/models/face_landmarker.task',

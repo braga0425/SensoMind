@@ -26,11 +26,10 @@ const EMOTION_EVENT_MIN_MS = 2500;
 // limite superior do dt de uma amostra (tolera pausas/aba em segundo plano)
 const MAX_SAMPLE_DT_MS = 1500;
 
-/**
- * orquestra a análise de cada frame vindo do worker de visão:
- * emoção -> comportamento -> correlação -> amostragem/persistência -> eventos
- * o backend de emoções é injetável (arquitetura plugável)
- */
+// orquestra a análise de cada frame vindo do worker de visão:
+// emoção -> comportamento -> correlação -> amostragem/persistência -> eventos
+// o backend de emoções é injetável (arquitetura plugável)
+
 export class AnalysisPipeline {
   private smoother = new EmotionSmoother();
   private behaviorEngine = new BehaviorEngine();

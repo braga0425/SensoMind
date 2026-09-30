@@ -3,11 +3,10 @@ import type { VisionFrameResult, WorkerRequest, WorkerResponse } from '@/models/
 
 export type VisionDelegate = 'GPU' | 'CPU';
 
-/**
- * ponte entre o main thread e o worker de visão
- * aplica backpressure: enquanto o worker processa um frame,
- * os frames seguintes são simplesmente descartados
- */
+// ponte entre o main thread e o worker de visão
+// aplica backpressure: enquanto o worker processa um frame,
+// os frames seguintes são simplesmente descartados
+
 export class VisionClient {
   private worker: Worker | null = null;
   private ready = false;

@@ -1,6 +1,6 @@
 // gera build/icon.ico (multi-resolução, entradas PNG) a partir de public/favicon.svg, para usar
-// como ícone do executável Electron. Roda no empacotamento (npm run package:win); o .ico gerado
-// não é versionado.
+// como ícone do executável Electron
+// roda no empacotamento (npm run package:win); o .ico gerado, não é versionado
 import sharp from 'sharp';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';

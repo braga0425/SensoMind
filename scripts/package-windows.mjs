@@ -1,7 +1,7 @@
 // gera o release Windows: build de produção + app Electron (janela nativa própria, sem depender
 // do navegador instalado) empacotado num único .exe portátil (electron-builder, target NSIS
-// "portable" — a pessoa que recebe só dá duplo clique, nada é instalado). Nunca sobrescreve um
-// arquivo já existente em releases/.
+// "portable", daí a pessoa que recebe só dá duplo clique, nada é instalado)
+// nunca sobrescreve um arquivo já existente em releases/
 import { execSync } from 'node:child_process';
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -39,4 +39,6 @@ copyFileSync(join(BUILD_OUT_DIR, builtExe), outPath);
 
 console.log('pronto.');
 console.log(`Release: ${outPath}`);
-console.log('Basta enviar esse único .exe — quem recebe só precisa dar duplo clique (sem instalar nada, sem navegador).');
+console.log(
+  'Basta enviar esse único .exe — quem recebe só precisa dar duplo clique (sem instalar nada, sem navegador).',
+);

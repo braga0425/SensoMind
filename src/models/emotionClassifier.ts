@@ -1,11 +1,10 @@
 import { EMOTION_CONFIG } from './modelConfig';
 import type { EmotionLabel, EmotionResult, EmotionScores } from './types';
 
-/**
- * contrato de um backend de classificação de expressões faciais
- * permite substituir a heurística por um modelo dedicado (ex.: ONNX)
- * sem alterar o restante da aplicação
- */
+// contrato de um backend de classificação de expressões faciais
+// permite substituir a heurística por um modelo dedicado (ex.: ONNX)
+// sem alterar o restante da aplicação
+
 export interface EmotionBackend {
   readonly name: string;
   classify(blendshapes: Record<string, number>): EmotionScores;
@@ -14,11 +13,10 @@ export interface EmotionBackend {
 const avg = (...values: number[]) =>
   values.reduce((acc, v) => acc + v, 0) / Math.max(values.length, 1);
 
-/**
- * classificador baseado nos 52 blendshapes do MediaPipe Face Landmarker
- * combina unidades de ação faciais de boca e olhos associadas a sorriso;
- * o restante da ativação é atribuído à neutra
- */
+// classificador baseado nos 52 blendshapes do MediaPipe Face Landmarker
+// combina unidades de ação faciais de boca e olhos associadas a sorriso;
+// o restante da ativação é atribuído à neutra
+
 export class BlendshapeEmotionClassifier implements EmotionBackend {
   readonly name = 'blendshapes-heuristic';
 

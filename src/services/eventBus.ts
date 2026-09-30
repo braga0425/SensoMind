@@ -2,11 +2,10 @@ import type { AnalysisUpdate, TimelineEvent } from '@/models/types';
 
 type Handler<T> = (payload: T) => void;
 
-/**
- * pub/sub minimalista para dados de alta frequência (por frame)
- * mantém o fluxo de inferência fora do estado React, a UI assina
- * com throttle e o overlay lê via requestAnimationFrame
- */
+// pub/sub minimalista para dados de alta frequência (por frame)
+// mantém o fluxo de inferência fora do estado React, a UI assina
+// com throttle e o overlay lê via requestAnimationFrame
+
 class EventBus<Events extends Record<string, unknown>> {
   private handlers = new Map<keyof Events, Set<Handler<never>>>();
 

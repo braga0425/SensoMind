@@ -1,7 +1,7 @@
 // processo principal do Electron: sobe um servidor estático local (serve dist/) e usa uma única
-// janela maximizada — mostra a splash (logo do CERES) enquanto o servidor sobe e depois navega
-// essa mesma janela para o app; nunca abre uma segunda janela. Tudo como um app de desktop de
-// verdade, sem depender do navegador instalado no computador.
+// janela maximizada, mostra a splash (do logo do grupo CERES, onde faço parte) enquanto o servidor sobe e depois navega
+// essa mesma janela para o app; nunca abre uma segunda janela.
+// tudo como um app de desktop de verdade, sem depender do navegador instalado no computador.
 const { app, BrowserWindow, session } = require('electron');
 const { createServer } = require('node:http');
 const { readFile, stat } = require('node:fs/promises');
@@ -104,7 +104,7 @@ async function buildSplashHtml() {
 
 async function main() {
   // concede automaticamente permissão de câmera/microfone: é um app desktop local, sem
-  // janela de navegador para mostrar o prompt de permissão padrão.
+  // janela de navegador para mostrar o prompt de permissão padrão
   session.defaultSession.setPermissionRequestHandler((_wc, permission, callback) => {
     callback(permission === 'media');
   });

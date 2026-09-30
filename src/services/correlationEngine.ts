@@ -10,11 +10,10 @@ const EMOTION_GERUND: Record<string, string> = {
 // intervalo mínimo entre eventos de contexto repetidos
 const CONTEXT_THROTTLE_MS = 4000;
 
-/**
- * correlaciona a expressão facial estimada com o evento alimentar ativo,
- * produzindo frases como "sorrindo enquanto come pizza"
- * sempre apresentado como estimativa — nunca como estado emocional real
- */
+// correlaciona a expressão facial estimada com o evento alimentar ativo,
+// produzindo frases como "sorrindo enquanto come pizza"
+// sempre apresentado como estimativa — nunca como estado emocional real
+
 export class CorrelationEngine {
   private lastKey = '';
   private lastEmitTime = 0;
